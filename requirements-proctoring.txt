@@ -1,0 +1,8 @@
+streamlit-webrtc==0.47.9
+opencv-python==4.10.0.84
+mediapipe==0.10.31
+# Numpy compatibility:
+# - Deploy (recommended): Python 3.11 uses stable wheels for numpy 1.26.x + mediapipe.
+# - Local (your current): Python 3.13 installs numpy 2.x wheels.
+numpy==1.26.4; python_version < "3.13"
+numpy>=2.2.0; python_version >= "3.13"

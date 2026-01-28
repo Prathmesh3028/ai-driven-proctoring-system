@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  proctoring:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - PORT=8501
+      - PROCTOR_DB_PATH=/data/proctoring.sqlite3
+      # In real deployments, set these as secrets (do not auto-generate in container)
+      # - PROCTOR_HMAC_KEY_B64=...
+      # - PROCTOR_FERNET_KEY_B64=...
+      - PROCTOR_KEY_ID=docker-local
+    volumes:
+      - proctor_data:/data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  proctor_data:
+
